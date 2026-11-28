@@ -57,15 +57,12 @@ agyp            # = agy + 代理
 agyp acp        # 参数透传
 ```
 
-Git Bash 用户可在 `~/.bashrc` 里包函数，例：
+Git Bash / macOS / Linux 用户用 `agyb.sh`（agy + 代理 + `--dangerously-skip-permissions`）：
 
 ```bash
-agyb() {
-  export HTTP_PROXY="${HTTP_PROXY:-http://127.0.0.1:7890}" \
-         HTTPS_PROXY="${HTTPS_PROXY:-http://127.0.0.1:7890}" \
-         NO_PROXY="${NO_PROXY:-localhost,127.0.0.1,::1}"
-  command agy "$@" --dangerously-skip-permissions
-}
+echo 'source /path/to/agyb.sh' >> ~/.bashrc   # 或把函数体直接拷进 ~/.bashrc
+agyb            # = agy --dangerously-skip-permissions
+agyb acp        # 参数透传，flag 自动追加
 ```
 
 注意 `export` 会留在当前 shell——跑一次 `agyb` 后同窗口裸 `agy` 也通。
