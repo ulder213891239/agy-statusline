@@ -46,24 +46,25 @@ agy 每帧（≤300ms）经 `cmd /c`（Windows）/ `sh -c`（Unix）跑一次命
 
 重启 `agy`，或会话内 `/statusline enable`。
 
-## Windows 代理：`agyp.cmd`
+## 代理包装：`agyb.sh`
 
-`agy.exe` 是 Go 程序，**不读 Windows 系统代理（WinINet）**，只认 `HTTP_PROXY`/`HTTPS_PROXY`——裸跑直连 Google 会超时（`loadCodeAssist ... i/o timeout` → `plan model not specified`）。
+`agy.exe` 是 Go 程序，**不读 Windows 系统代理（WinINet）**，只认 `HTTP_PROXY`/`HTTPS_PROXY`——裸跑直连 Google 会超时（`loadCodeAssist ... i/o timeout` → `plan model not specified`）。macOS/Linux 若也需要代理同理。
 
-`agyp.cmd` 在进程内注入代理变量再拉起 `agy.exe`（已设置的不覆盖）。改脚本里的 `7890` 为你的代理端口：
-
-```cmd
-agyp            # = agy + 代理
-agyp acp        # 参数透传
-```
-
-Git Bash / macOS / Linux 用户用 `agyb.sh`（agy + 代理 + `--dangerously-skip-permissions`）：
+`agyb.sh` 在进程内注入代理变量再拉起 `agy`（已设置的不覆盖），并自动加 `--dangerously-skip-permissions`：
 
 ```bash
 echo 'source /path/to/agyb.sh' >> ~/.bashrc   # 或把函数体直接拷进 ~/.bashrc
 agyb            # = agy --dangerously-skip-permissions
 agyb acp        # 参数透传，flag 自动追加
 ```
+
+需要 bash 环境：macOS/Linux 原生，Windows 用 Git Bash。只用 PowerShell/cmd 的等价写法：
+
+```powershell
+$env:HTTP_PROXY="http://127.0.0.1:7890"; $env:HTTPS_PROXY="http://127.0.0.1:7890"; agy
+```
+
+改脚本里的 `7890` 为你的代理端口。
 
 注意 `export` 会留在当前 shell——跑一次 `agyb` 后同窗口裸 `agy` 也通。
 
